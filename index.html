@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أفق للسفر والسياحة | Ofoq Travel & Tourism</title>
+
+    <!-- Google Fonts: Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0284C7;        /* أزرق سماوي مشرق */
+            --primary-dark: #0369A1;
+            --accent: #F97316;         /* برتقالي دافئ للعروض */
+            --accent-hover: #EA580C;
+            --dark: #0F172A;
+            --bg-light: #F8FAFC;
+            --white: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            color: var(--text-main);
+            background: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Inter', 'Cairo', sans-serif;
+        }
+
+        /* Top Demo Strip */
+        .demo-banner {
+            background: var(--dark);
+            color: #7DD3FC;
+            text-align: center;
+            padding: 6px 15px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 1.45rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #38BDF8);
+            color: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .mobile-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.72)),
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 80px 0 120px;
+            text-align: center;
+        }
+
+        .hero-inner {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: #E2E8F0;
+            margin-bottom: 30px;
+        }
+
+        /* Floating Filter Box */
+        .search-box-wrapper {
+            margin-top: -65px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .search-box {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            align-items: end;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .filter-group label i {
+            color: var(--primary);
+            margin-left: 5px;
+        }
+
+        .filter-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--bg-light);
+        }
+
+        .filter-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 50px;
+        }
+
+        .section-badge {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.02rem;
+        }
+
+        /* Trips Grid */
+        .results-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .reset-filter {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .reset-filter:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+        }
+
+        .trip-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1);
+        }
+
+        .trip-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .trip-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .trip-days {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .trip-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trip-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .trip-rating {
+            color: #F59E0B;
+            font-weight: 700;
+        }
+
+        .trip-body h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .trip-body p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 18px;
+        }
+
+        .trip-includes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .trip-includes span {
+            background: var(--bg-light);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .trip-footer {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .trip-price small {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .trip-price strong {
+            font-size: 1.35rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* Services Section */
+        .bg-soft {
+            background: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .service-box {
+            background: var(--white);
+            padding: 30px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .service-box:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 18px;
+            background: #E0F2FE;
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .service-box h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .service-box p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Quick Inquiry Section */
+        .inquiry-card {
+            background: linear-gradient(135deg, #0F172A, #1E293B);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .inquiry-info h2 {
+            font-size: 1.9rem;
+            margin-bottom: 14px;
+        }
+
+        .inquiry-info p {
+            color: #CBD5E1;
+            margin-bottom: 24px;
+        }
+
+        .inquiry-points {
+            list-style: none;
+        }
+
+        .inquiry-points li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #E2E8F0;
+            font-weight: 600;
+        }
+
+        .inquiry-points i {
+            color: #38BDF8;
+        }
+
+        .inquiry-form {
+            background: var(--white);
+            color: var(--text-main);
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #090D16;
+            color: #94A3B8;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 35px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 9px;
+            font-size: 0.92rem;
+        }
+
+        .footer-col ul a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: #38BDF8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 22px;
+            font-size: 0.88rem;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            max-width: 500px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.94); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .price-summary {
+            background: var(--bg-light);
+            padding: 14px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 850px) {
+            .inquiry-card { grid-template-columns: 1fr; padding: 28px; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 22px;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-btn { display: block; }
+        }
+
+        @media (max-width: 550px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Demo Notice -->
+    <div class="demo-banner" data-ar="نموذج عرض تفاعلي (Live Demo) لشركة سياحة وسفر — جميع الأسماء والأسعار افتراضية لأغراض العرض"
+         data-en="Interactive Live Demo for Travel & Tourism Agency — All names and prices are placeholders for showcase">
+        نموذج عرض تفاعلي (Live Demo) لشركة سياحة وسفر — جميع الأسماء والأسعار افتراضية لأغراض العرض
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                <span data-ar="أفق للسياحة" data-en="OFOQ TRAVEL">أفق للسياحة</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#trips" data-ar="الباقات والوجهات" data-en="Packages & Destinations">الباقات والوجهات</a></li>
+                <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+                <li><a href="#inquiry" data-ar="صمّم رحلتك" data-en="Custom Trip">صمّم رحلتك</a></li>
+                <li><a href="#footer" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
+                <button class="mobile-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-tag">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span data-ar="اكتشف العالم بأفضل الباقات السياحية" data-en="Explore the World With Curated Packages">اكتشف العالم بأفضل الباقات السياحية</span>
+                </div>
+                <h1 data-ar="رحلتك القادمة تبدأ بخطوة واحدة ذكية" data-en="Your Next Journey Starts With One Smart Step">
+                    رحلتك القادمة تبدأ بخطوة واحدة ذكية
+                </h1>
+                <p data-ar="باقات سياحية متكاملة تشمل الطيران، الإقامة الفندقية، والجولات السياحية بأفضل الأسعار وخيارات تناسب كل ميزانية."
+                   data-en="All-inclusive travel packages covering flights, hotel stays, and guided tours tailored to every budget.">
+                    باقات سياحية متكاملة تشمل الطيران، الإقامة الفندقية، والجولات السياحية بأفضل الأسعار وخيارات تناسب كل ميزانية.
+                </p>
+                <a href="#trips" class="btn btn-accent">
+                    <i class="fa-solid fa-compass"></i>
+                    <span data-ar="استكشف العروض الآن" data-en="Explore Offers Now">استكشف العروض الآن</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Filter Box -->
+    <div class="container search-box-wrapper">
+        <div class="search-box">
+            <div class="filter-group">
+                <label><i class="fa-solid fa-location-dot"></i> <span data-ar="الوجهة / الدولة" data-en="Destination / Country">الوجهة / الدولة</span></label>
+                <select id="filterCountry" class="filter-control">
+                    <option value="all">جميع الوجهات</option>
+                    <option value="turkey">تركيا (إسطنبول وطرابزون)</option>
+                    <option value="maldives">جزر المالديف</option>
+                    <option value="egypt">مصر (شرم الشيخ والأقصر)</option>
+                    <option value="uae">الإمارات (دبي)</option>
+                    <option value="europe">أوروبا (سويسرا وإيطاليا)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-wallet"></i> <span data-ar="الميزانية القصوى للفرد" data-en="Max Budget / Person">الميزانية القصوى للفرد</span></label>
+                <select id="filterBudget" class="filter-control">
+                    <option value="99999">أي ميزانية</option>
+                    <option value="500">حتى 500$</option>
+                    <option value="1000">حتى 1,000$</option>
+                    <option value="1800">حتى 1,800$</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label><i class="fa-solid fa-suitcase-rolling"></i> <span data-ar="نوع الرحلة" data-en="Trip Type">نوع الرحلة</span></label>
+                <select id="filterType" class="filter-control">
+                    <option value="all">كل الأنواع</option>
+                    <option value="family">رحلات عائلية</option>
+                    <option value="honeymoon">شهر عسل</option>
+                    <option value="adventure">مغامرات واستكشاف</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" style="height: 48px;" onclick="applyFilters()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span data-ar="بحث وتصفية" data-en="Filter Trips">بحث وتصفية</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Trips & Packages Section -->
+    <section id="trips">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-ar="عروض مختارة" data-en="FEATURED PACKAGES">عروض مختارة</span>
+                <h2 class="section-title" data-ar="أحدث الباقات والوجهات السياحية" data-en="Latest Travel Packages & Destinations">أحدث الباقات والوجهات السياحية</h2>
+                <p class="section-desc" data-ar="استخدم أداة الفلترة بالأعلى لاختيار الوجهة والميزانية المناسبة لك، ثم احجز باقتك مباشرة."
+                   data-en="Use the filter tool above to pick your destination and budget, then book your package directly.">
+                    استخدم أداة الفلترة بالأعلى لاختيار الوجهة والميزانية المناسبة لك، ثم احجز باقتك مباشرة.
+                </p>
+            </div>
+
+            <div class="results-bar">
+                <span id="resultsCount" style="font-weight: 700; color: var(--text-muted);">عرض 6 باقات سياحية متاحة</span>
+                <button class="reset-filter" onclick="resetFilters()"><i class="fa-solid fa-rotate-right"></i> إعادة ضبط الفلتر</button>
+            </div>
+
+            <div class="trips-grid" id="tripsGrid">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-soft">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge" data-ar="خدمات متكاملة" data-en="OUR SERVICES">خدمات متكاملة</span>
+                <h2 class="section-title" data-ar="لماذا تسافر مع أفق؟" data-en="Why Travel With Ofoq?">لماذا تسافر مع أفق؟</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-box">
+                    <div class="service-icon"><i class="fa-solid fa-plane"></i></div>
+                    <h3>حجز تذاكر الطيران</h3>
+                    <p>أفضل أسعار تذاكر الطيران المباشر والترانزيت على مختلف الخطوط الدولية.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="service-icon"><i class="fa-solid fa-hotel"></i></div>
+                    <h3>فنادق ومنتجعات 5 نجوم</h3>
+                    <p>خيارات إقامة مختارة بعناية في مواقع حيوية وإطلالات مميزة.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3>استخراج التأشيرات</h3>
+                    <p>متابعة كاملة لإجراءات التأشيرات السياحية وتأمين السفر الدولي.</p>
+                </div>
+
+                <div class="service-box">
+                    <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>برامج سياحية خاصة</h3>
+                    <p>تصميم جدول رحلات مخصص للعائلات والشركات مع مرشدين محترفين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Trip Inquiry -->
+    <section id="inquiry">
+        <div class="container">
+            <div class="inquiry-card">
+                <div class="inquiry-info">
+                    <span style="color: #38BDF8; font-weight: 700; font-size: 0.9rem;">استعلام سريع</span>
+                    <h2>لم تجد الباقة المناسبة؟ صمّم رحلتك الخاصة</h2>
+                    <p>أخبرنا بالوجهة التي تحلم بزيارتها وعدد المسافرين، وسيقوم مستشارو السفر بإعداد عرض سعر مخصص خلال ساعات.</p>
+                    <ul class="inquiry-points">
+                        <li><i class="fa-solid fa-circle-check"></i> مرونة كاملة في تواريخ السفر والعودة</li>
+                        <li><i class="fa-solid fa-circle-check"></i> خيارات تقسيط وباقات اقتصادية أو VIP</li>
+                        <li><i class="fa-solid fa-circle-check"></i> دعم ومرافقة على مدار الساعة طوال الرحلة</li>
+                    </ul>
+                </div>
+
+                <div class="inquiry-form">
+                    <form onsubmit="handleQuickInquiry(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الاسم الكامل *</label>
+                                <input type="text" class="form-input" placeholder="أدخل اسمك" required>
+                            </div>
+                            <div class="form-group">
+                                <label>رقم الواتساب / الهاتف *</label>
+                                <input type="tel" class="form-input" placeholder="0100 000 0000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الوجهة المطلوبة *</label>
+                                <input type="text" class="form-input" placeholder="مثلاً: إسطنبول، باريس، المالديف" required>
+                            </div>
+                            <div class="form-group">
+                                <label>عدد المسافرين</label>
+                                <input type="number" class="form-input" min="1" value="2" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ملاحظات إضافية</label>
+                            <textarea class="form-input" rows="3" placeholder="اكتب التاريخ المفضل أو مستوى الفندق المطلوب..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fa-solid fa-paper-plane"></i> إرسال طلب عرض السعر
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="color: #fff; margin-bottom: 12px;">
+                        <div class="logo-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                        <span>أفق للسياحة</span>
+                    </a>
+                    <p style="font-size: 0.92rem;">نمنحك تجارب سفر لا تُنسى حول العالم بأعلى مستويات التنظيم والراحة.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>وجهات شائعة</h4>
+                    <ul>
+                        <li><a href="#trips">رحلات تركيا</a></li>
+                        <li><a href="#trips">عروض جزر المالديف</a></li>
+                        <li><a href="#trips">السياحة الداخلية في مصر</a></li>
+                        <li><a href="#trips">جولات أوروبا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>روابط هامة</h4>
+                    <ul>
+                        <li><a href="#services">خدماتنا السياحية</a></li>
+                        <li><a href="#inquiry">صمّم رحلتك</a></li>
+                        <li><a href="#">سياسة الإلغاء والاسترجاع</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>تواصل معنا (بيانات تجريبية)</h4>
+                    <ul>
+                        <li><i class="fa-solid fa-envelope"></i> booking@ofoqtravel-demo.com</li>
+                        <li><i class="fa-solid fa-phone"></i> +20 100 000 0000</li>
+                        <li><i class="fa-solid fa-location-dot"></i> القاهرة — نموذج عرض افتراضي</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 أفق للسفر والسياحة (نموذج عرض تفاعلي — Demo Template). جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeBookingModal()">&times;</button>
+            <span class="section-badge">حجز باقة سياحية</span>
+            <h3 id="modalTripTitle" style="color: var(--dark); font-size: 1.35rem; margin-bottom: 14px;">اسم الباقة</h3>
+
+            <form onsubmit="confirmBooking(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" id="bookName" class="form-input" placeholder="أدخل اسمك الكامل" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الهاتف *</label>
+                        <input type="tel" class="form-input" placeholder="0100 000 0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الأفراد *</label>
+                        <input type="number" id="bookGuests" class="form-input" min="1" max="15" value="2" oninput="updateTotalPrice()" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>تاريخ السفر المقترح *</label>
+                    <input type="date" class="form-input" required>
+                </div>
+
+                <div class="price-summary">
+                    <span>التكلفة التقديرية الإجمالية:</span>
+                    <span id="modalTotalPrice" style="color: var(--primary); font-size: 1.25rem;">$0</span>
+                </div>
+
+                <button type="submit" class="btn btn-accent" style="width: 100%;">
+                    <i class="fa-solid fa-check-circle"></i> تأكيد طلب الحجز
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample Travel Packages Data (All Demo Placeholders)
+        const tripsData = [
+            {
+                id: 1,
+                title: "سحر إسطنبول وطرابزون",
+                country: "turkey",
+                countryLabel: "تركيا",
+                type: "family",
+                days: "7 أيام / 6 ليالي",
+                price: 680,
+                rating: "4.9",
+                badge: "الأكثر طلبًا",
+                img: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80",
+                desc: "جولة متكاملة تشمل مضيق البوسفور، مرتفعات أوزنجول، وإقامة فندقية 4 نجوم مع الإفطار.",
+                includes: ["طيران شامل", "فندق 4 نجوم", "جولات يومية"]
+            },
+            {
+                id: 2,
+                title: "منتجعات جزر المالديف الفاخرة",
+                country: "maldives",
+                countryLabel: "المالديف",
+                type: "honeymoon",
+                days: "5 أيام / 4 ليالي",
+                price: 1450,
+                rating: "5.0",
+                badge: "عرض شهر العسل",
+                img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80",
+                desc: "إقامة في فيلا مائية خاصة مع انتقالات بالقارب السريع ووجبات شاملة على أجمل الشواطئ.",
+                includes: ["فيلا مائية", "إقامة شاملة", "نقل بحري"]
+            },
+            {
+                id: 3,
+                title: "منتجعات شرم الشيخ والبحر الأحمر",
+                country: "egypt",
+                countryLabel: "مصر",
+                type: "family",
+                days: "4 أيام / 3 ليالي",
+                price: 320,
+                rating: "4.8",
+                badge: "سعر اقتصادي",
+                img: "https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=800&q=80",
+                desc: "استمتع بالشواطئ الخلابة والرحلات البحرية في جزيرة تيران مع إقامة شاملة في منتجع 5 نجوم.",
+                includes: ["إقامة شاملة", "رحلة بحرية", "انتقالات"]
+            },
+            {
+                id: 4,
+                title: "دبي مدينة المستقبل والمغامرات",
+                country: "uae",
+                countryLabel: "الإمارات",
+                type: "adventure",
+                days: "5 أيام / 4 ليالي",
+                price: 790,
+                rating: "4.9",
+                badge: "عرض خاص",
+                img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80",
+                desc: "زيارة برج خليفة، رحلة سفاري صحراوية، وجولة بحرية في دبي مارينا مع إقامة فندقية مميزة.",
+                includes: ["سفاري صحراوي", "تذاكر معالم", "فندق 4 نجوم"]
+            },
+            {
+                id: 5,
+                title: "جولة جبال الألب السويسرية وإيطاليا",
+                country: "europe",
+                countryLabel: "أوروبا",
+                type: "adventure",
+                days: "8 أيام / 7 ليالي",
+                price: 1750,
+                rating: "4.9",
+                badge: "جولة أوروبية",
+                img: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80",
+                desc: "اكتشف إنترلاكن وميلانو وفينيسيا في برنامج منظم يشمل التنقلات بالقطار السريع والفنادق.",
+                includes: ["قطارات سريعة", "فنادق مركزية", "مرشد سياحي"]
+            },
+            {
+                id: 6,
+                title: "رحلة الأقصر وأسوان النيلية",
+                country: "egypt",
+                countryLabel: "مصر",
+                type: "honeymoon",
+                days: "5 أيام / 4 ليالي",
+                price: 450,
+                rating: "4.8",
+                badge: "كروز نيلي",
+                img: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80",
+                desc: "رحلة ساحرة على متن باخرة نيلية 5 نجوم لزيارة أهم المعابد الأثرية بين الأقصر وأسوان.",
+                includes: ["باخرة 5 نجوم", "مزارات أثرية", "وجبات كاملة"]
+            }
+        ];
+
+        let selectedUnitPrice = 0;
+
+        // Render Trips
+        function renderTrips(list) {
+            const grid = document.getElementById('tripsGrid');
+            const countLabel = document.getElementById('resultsCount');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                countLabel.innerText = 'لا توجد رحلات مطابقة لخيارات البحث الحالية';
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; background: var(--bg-light); border-radius: 14px;">
+                    <p style="font-weight:700; margin-bottom:10px;">لم يتم العثور على باقات مطابقة لهذه الميزانية أو الوجهة.</p>
+                    <button class="btn btn-primary" onclick="resetFilters()">عرض جميع الباقات</button>
+                </div>`;
+                return;
+            }
+
+            countLabel.innerText = `عرض ${list.length} باقات سياحية متاحة`;
+
+            list.forEach(trip => {
+                const tagsHtml = trip.includes.map(tag => `<span>${tag}</span>`).join('');
+                grid.innerHTML += `
+                    <div class="trip-card">
+                        <div class="trip-img" style="background-image: url('${trip.img}')">
+                            <span class="trip-badge">${trip.badge}</span>
+                            <span class="trip-days"><i class="fa-regular fa-clock"></i> ${trip.days}</span>
+                        </div>
+                        <div class="trip-body">
+                            <div class="trip-meta">
+                                <span><i class="fa-solid fa-location-dot" style="color:var(--primary)"></i> ${trip.countryLabel}</span>
+                                <span class="trip-rating"><i class="fa-solid fa-star"></i> ${trip.rating}</span>
+                            </div>
+                            <h3>${trip.title}</h3>
+                            <p>${trip.desc}</p>
+                            <div class="trip-includes">${tagsHtml}</div>
+                            <div class="trip-footer">
+                                <div class="trip-price">
+                                    <small>تبدأ من / للفرد</small>
+                                    <strong>$${trip.price}</strong>
+                                </div>
+                                <button class="btn btn-primary" onclick="openBookingModal('${trip.title}', ${trip.price})">
+                                    احجز الباقة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Apply Search Filters
+        function applyFilters() {
+            const country = document.getElementById('filterCountry').value;
+            const maxBudget = Number(document.getElementById('filterBudget').value);
+            const type = document.getElementById('filterType').value;
+
+            const filtered = tripsData.filter(t => {
+                const matchCountry = (country === 'all' || t.country === country);
+                const matchBudget = (t.price <= maxBudget);
+                const matchType = (type === 'all' || t.type === type);
+                return matchCountry && matchBudget && matchType;
+            });
+
+            renderTrips(filtered);
+            document.getElementById('trips').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            document.getElementById('filterCountry').value = 'all';
+            document.getElementById('filterBudget').value = '99999';
+            document.getElementById('filterType').value = 'all';
+            renderTrips(tripsData);
+        }
+
+        // Booking Modal Logic
+        function openBookingModal(title, price) {
+            selectedUnitPrice = price;
+            document.getElementById('modalTripTitle').innerText = title;
+            document.getElementById('bookGuests').value = 2;
+            updateTotalPrice();
+            document.getElementById('bookingModal').classList.add('open');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('open');
+        }
+
+        function updateTotalPrice() {
+            const guests = Number(document.getElementById('bookGuests').value) || 1;
+            const total = guests * selectedUnitPrice;
+            document.getElementById('modalTotalPrice').innerText = '$' + total.toLocaleString();
+        }
+
+        function confirmBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('bookName').value;
+            const refNum = 'OFQ-' + Math.floor(1000 + Math.random() * 9000);
+            alert(`شكرًا لك يا ${name}!\nتم تسجيل طلب حجزك التجريبي بنجاح.\nرقم المرجع: ${refNum}`);
+            closeBookingModal();
+            e.target.reset();
+        }
+
+        function handleQuickInquiry(e) {
+            e.preventDefault();
+            alert('تم استلام طلب تصميم الرحلة الخاص بك! سيتواصل معك مستشار السفر قريبًا (نموذج عرض تجريبي).');
+            e.target.reset();
+        }
+
+        // Mobile Menu & Language Switch
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        let currentLang = 'ar';
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggle').innerText = currentLang === 'ar' ? 'English' : 'عربي';
+
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // Initial Load
+        window.addEventListener('DOMContentLoaded', () => renderTrips(tripsData));
+    </script>
+</body>
+</html>
